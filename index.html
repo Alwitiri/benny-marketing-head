@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benny · Marketing Head at Spoaxio</title>
+<meta name="description" content="Benny, Marketing Head and Sales at Spoaxio Software, Coonoor, Tamil Nadu.">
+<link rel="icon" href="spoaxio-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Palette: #11120D · #565449 · #D8CFBC · #FFFBF4 */
+  :root{
+    --bg:#FFFBF4; --surface:#F7F1E6; --ink:#11120D; --muted:#565449; --line:#D8CFBC;
+    --accent:#565449; --on-accent:#FFFBF4; --soft:#EFE8DA;
+    --dark:#11120D; --dark-ink:#FFFBF4; --dark-muted:#D8CFBC; --dark-line:#2C2D25; --dark-surface:#1B1C16;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#11120D; --surface:#1B1C16; --ink:#FFFBF4; --muted:#D8CFBC; --line:#2C2D25;
+      --accent:#D8CFBC; --on-accent:#11120D; --soft:#22231C; --dark:#0A0B07; --dark-surface:#16170F;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#11120D; --surface:#1B1C16; --ink:#FFFBF4; --muted:#D8CFBC; --line:#2C2D25;
+    --accent:#D8CFBC; --on-accent:#11120D; --soft:#22231C; --dark:#0A0B07; --dark-surface:#16170F;
+  }
+  .on-dark{--accent:#D8CFBC;--on-accent:#11120D}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .serif{font-family:var(--serif)}
+  h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-height:1.02}
+  em{font-style:italic;font-family:var(--serif);font-weight:300}
+  .label{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .label::before{content:"";width:28px;height:1px;background:currentColor}
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  nav.scrolled{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo img{height:42px;width:auto}
+  .links{display:flex;gap:36px;font-size:.88rem}
+  .links a{position:relative;color:var(--muted);transition:color .2s}
+  .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+  .links a:hover{color:var(--ink)}
+  .links a:hover::after{transform:scaleX(1);transform-origin:left}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:500;font-size:.92rem;transition:transform .25s,background .25s,color .25s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-solid{background:var(--ink);color:var(--bg)}
+  .btn-line{border:1px solid var(--line);color:var(--ink)}
+  .btn-line:hover{border-color:var(--ink)}
+  .btn .arr{transition:transform .25s}
+  .btn:hover .arr{transform:translateX(4px)}
+  nav .btn{padding:10px 20px;font-size:.85rem}
+
+  /* ---------- hero ---------- */
+  .hero{padding:150px 0 90px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:72px;align-items:end}
+  .hero h1{font-size:clamp(4.2rem,11vw,9.5rem);margin:26px 0 8px}
+  .hero h1 .dot{color:var(--muted)}
+  .role{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,2rem);font-style:italic;font-weight:300;color:var(--muted);margin-bottom:28px}
+  .role b{font-style:normal;font-weight:400;color:var(--ink)}
+  .lead{max-width:470px;color:var(--muted);font-size:1.05rem;margin-bottom:36px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:44px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+  .meta small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .meta b{font-family:var(--serif);font-weight:400;font-size:1.15rem}
+
+  /* arch photo */
+  .photo{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+  .arch{border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:4/5.4;background:var(--surface);box-shadow:0 40px 80px -40px rgba(17,18,13,.45)}
+  .arch img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .photo:hover .arch img{transform:scale(1.03)}
+  .photo:focus-visible .arch{outline:2px solid var(--ink);outline-offset:6px}
+  .ring{position:absolute;top:-22px;right:-22px;width:118px;height:118px;animation:spin 22s linear infinite;color:var(--muted)}
+  .ring text{font-family:var(--sans);font-size:8.4px;letter-spacing:1.9px;text-transform:uppercase;fill:currentColor}
+  .ring-dot{position:absolute;top:28px;right:28px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .photo-tag{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:rgba(17,18,13,.78);backdrop-filter:blur(10px);color:#FFFBF4;transition:opacity .35s,transform .35s}
+  .photo-tag b{display:block;font-family:var(--serif);font-weight:400;font-size:1.05rem;line-height:1.2}
+  .photo-tag span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#D8CFBC}
+  .photo-tag small{font-size:.7rem;color:#D8CFBC;white-space:nowrap;border:1px solid rgba(216,207,188,.35);padding:6px 10px;border-radius:999px}
+  .photo.show-id .photo-tag{opacity:0;transform:translateY(8px)}
+
+  /* ID card */
+  .idcard{--s:1.04;position:absolute;left:18px;bottom:18px;width:290px;transform-origin:bottom left;opacity:0;pointer-events:none;transform:scale(calc(var(--s)*.92)) translateY(12px);transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1);background:#FFFBF4;color:#11120D;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.28);font-size:.8rem}
+  .photo.show-id .idcard{opacity:1;transform:scale(var(--s))}
+  .idcard::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:6px;margin-left:-22px;border-radius:6px;background:#FFFBF4;opacity:.9}
+  .id-top{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 16px 10px;background:#11120D;color:#FFFBF4}
+  .id-logo{display:flex;align-items:center;gap:7px;font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1}
+  .id-logo img{height:24px;width:auto}
+  .id-tag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#D8CFBC}
+  .id-body{display:flex;gap:14px;padding:14px 16px 12px;align-items:center}
+  .id-body img{width:64px;height:76px;object-fit:cover;object-position:center 22%;border-radius:10px;border:2px solid #565449;flex:none}
+  .id-body strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.1}
+  .id-role{display:block;color:#565449;font-weight:600;font-size:.74rem;margin:2px 0 8px}
+  .id-body dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.72rem}
+  .id-body dt{color:#565449;text-transform:uppercase;letter-spacing:.08em}
+  .id-body dd{font-weight:600}
+  .id-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px dashed #D8CFBC;font-size:.72rem;color:#565449}
+  .id-bars{width:110px;height:22px;background:repeating-linear-gradient(90deg,#11120D 0 2px,transparent 2px 4px,#11120D 4px 5px,transparent 5px 8px,#11120D 8px 11px,transparent 11px 12px)}
+  .idcard .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#565449;margin-right:5px}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden}
+  .track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+  .track span{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:300;padding:0 32px;white-space:nowrap}
+  .track span:nth-child(even){font-style:italic;color:var(--muted)}
+  .track span::after{content:"✳";font-style:normal;font-size:.6em;color:var(--muted);margin-left:64px;vertical-align:middle}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:130px 0}
+  .sec-head{display:grid;grid-template-columns:240px 1fr;gap:48px;margin-bottom:72px}
+  .sec-head h2{font-size:clamp(2.4rem,5vw,4.2rem)}
+  .sec-head h2 em{color:var(--muted)}
+
+  /* ---------- about ---------- */
+  .about-body{display:grid;grid-template-columns:240px 1fr 1fr;gap:48px}
+  .about-body p{color:var(--muted);font-size:1.04rem;margin-bottom:18px}
+  .about-body p b{color:var(--ink);font-weight:500}
+  .quote{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.25;letter-spacing:-.01em}
+  .quote em{color:var(--muted)}
+  .sig{margin-top:26px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- expertise list ---------- */
+  .xlist{border-top:1px solid var(--line)}
+  .xrow{display:grid;grid-template-columns:240px 1fr 1.1fr 40px;gap:48px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);transition:padding .35s,background .35s}
+  .xrow .n{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:1.05rem}
+  .xrow h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+  .xrow p{color:var(--muted);font-size:.97rem}
+  .xrow .go{font-size:1.3rem;color:var(--muted);transition:transform .35s,color .35s;justify-self:end}
+  .xrow:hover{padding-left:18px;padding-right:18px;background:var(--surface)}
+  .xrow:hover .go{transform:rotate(-45deg);color:var(--ink)}
+
+  /* ---------- spoaxio ---------- */
+  .company{background:var(--dark);color:var(--dark-ink);border-radius:36px;margin:0 16px;padding:120px 0}
+  .company .label,.company .muted{color:var(--dark-muted)}
+  .company .sec-head h2 em{color:var(--dark-muted)}
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .tile{background:var(--dark-surface);border:1px solid var(--dark-line);border-radius:24px;padding:34px;display:flex;flex-direction:column}
+  .tile h3{font-size:1.6rem;margin-bottom:10px}
+  .tile p{color:var(--dark-muted);font-size:.95rem}
+  .t-intro{grid-column:span 3;justify-content:space-between;min-height:320px}
+  .t-intro .big{font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.15}
+  .t-intro .big em{color:var(--dark-muted)}
+  .t-founder{grid-column:span 3;background:#D8CFBC;color:#11120D;border:none;flex-direction:row;gap:28px;align-items:stretch}
+  .f-text{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+  .f-pic{width:42%;max-width:240px;flex:none;object-fit:cover;object-position:center 12%;border-radius:18px;align-self:stretch;min-height:240px;filter:grayscale(1) contrast(1.02)}
+  .t-founder small{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#565449}
+  .t-founder b{display:block;font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.05;margin:10px 0 10px}
+  .t-founder p{color:#565449}
+  .t-founder a{margin-top:22px;align-self:flex-start;background:#11120D;color:#FFFBF4}
+  .t-svc{grid-column:span 3}
+  .t-svc ul{list-style:none;margin-top:8px}
+  .t-svc li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--dark-line)}
+  .t-svc li:last-child{border:none}
+  .t-svc li span{font-family:var(--serif);font-size:1.25rem;font-weight:300}
+  .t-svc li small{color:var(--dark-muted);font-size:.85rem;text-align:right;max-width:58%}
+  .t-suite{grid-column:span 3}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:24px}
+  .chips span{border:1px solid #565449;border-radius:999px;padding:7px 13px;font-size:.82rem;color:var(--dark-muted)}
+  .t-val{grid-column:span 2}
+  .t-val .vn{font-family:var(--serif);font-style:italic;color:var(--dark-muted);margin-bottom:28px}
+  .tile.mini{padding:22px 26px}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .step{padding:34px 28px 10px 0;position:relative}
+  .step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+  .step b{display:block;font-family:var(--serif);font-weight:300;font-style:italic;font-size:3rem;color:var(--line);line-height:1;margin-bottom:22px}
+  .step h3{font-size:1.45rem;margin-bottom:10px}
+  .step p{color:var(--muted);font-size:.95rem}
+  .pay{margin-top:56px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.92rem}
+  .pay span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--ink)}
+
+  /* ---------- contact ---------- */
+  .contact{padding-top:40px}
+  .contact h2{font-size:clamp(4rem,12vw,10rem);margin:20px 0 60px}
+  .contact h2 em{color:var(--muted)}
+  .clist{border-top:1px solid var(--ink)}
+  .citem{display:grid;grid-template-columns:240px 1fr auto;gap:48px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .35s}
+  .citem small{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .citem b{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,3.4vw,2.8rem);letter-spacing:-.01em}
+  .citem .go{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,color .3s,transform .3s}
+  .citem:hover{padding-left:14px}
+  .citem:hover .go{background:var(--ink);color:var(--bg);transform:rotate(-45deg)}
+
+  footer{padding:60px 0 40px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+  footer img{height:30px}
+  footer .fl{display:flex;align-items:center;gap:14px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.track,.ring{animation:none}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .links{display:none}
+    .hero{padding:120px 0 70px}
+    .hero-grid{grid-template-columns:1fr;gap:56px}
+    .photo{max-width:440px;width:100%;margin:0 auto}
+    .sec-head,.about-body{grid-template-columns:1fr;gap:20px}
+    .about-body{gap:8px}
+    .xrow{grid-template-columns:60px 1fr 30px;gap:12px 20px}
+    .xrow p{grid-column:2/3}
+    .xrow .go{grid-row:1;grid-column:3}
+    .bento{grid-template-columns:1fr 1fr}
+    .t-intro,.t-svc,.t-suite{grid-column:span 2}
+    .t-founder{grid-column:span 2}
+    .t-val{grid-column:span 2}
+    .steps{grid-template-columns:1fr 1fr;row-gap:24px}
+    .citem{grid-template-columns:1fr auto;gap:6px 20px}
+    .citem small{grid-column:1/-1}
+    section{padding:96px 0}
+    .company{padding:90px 0}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    nav .btn{display:none}
+    .meta{grid-template-columns:1fr 1fr;gap:20px}
+    .steps{grid-template-columns:1fr}
+    .company{margin:0 8px;border-radius:26px}
+    .tile{padding:26px}
+    .t-svc li{flex-direction:column;gap:2px}
+    .t-svc li small{text-align:left;max-width:none}
+    .t-founder{gap:18px}
+    .f-pic{width:40%;min-height:200px}
+    .t-founder b{font-size:1.7rem}
+    .idcard{--s:.9;left:12px;bottom:12px}
+    .photo-tag{left:12px;right:12px;bottom:12px}
+    .photo-tag small{display:none}
+    .ring{width:92px;height:92px;top:-14px;right:0}
+    .ring-dot{top:22px;right:39px}
+    .citem .go{width:44px;height:44px}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Spoaxio Software, back to top"><img src="spoaxio-logo.png" alt="Spoaxio Software"></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#spoaxio">Spoaxio</a><a href="#process">Process</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn btn-solid" href="https://wa.me/918489187080" target="_blank" rel="noopener">Let's talk <span class="arr">→</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="label">Spoaxio Software</span>
+      <h1>Benny<span class="dot">.</span></h1>
+      <p class="role"><b>Marketing Head</b> &amp; sales, at Spoaxio.</p>
+      <p class="lead">I help small and growing businesses find the right website, app or software, and make sure it brings real enquiries, real customers and real results.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#contact">Free consultation <span class="arr">→</span></a>
+        <a class="btn btn-line" href="https://spoaxio.in" target="_blank" rel="noopener">spoaxio.in ↗</a>
+      </div>
+      <div class="meta">
+        <div><small>Based in</small><b>Coonoor, TN</b></div>
+        <div><small>Replies</small><b>Within 24 hrs</b></div>
+        <div><small>Founder</small><b>Alwin Joseph</b></div>
+      </div>
+    </div>
+
+    <div class="photo reveal" role="button" tabindex="0" aria-pressed="false" aria-label="Show Spoaxio Software staff ID card">
+      <div class="arch"><img src="profile.jpg" alt="Benny at his desk"></div>
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+        <text><textPath href="#circ">Spoaxio Software · Marketing Head · </textPath></text>
+      </svg>
+      <span class="ring-dot" aria-hidden="true"></span>
+
+      <div class="photo-tag">
+        <div><b>Spoaxio Software</b><span>Marketing Head</span></div>
+        <small>Tap for ID card</small>
+      </div>
+
+      <div class="idcard" aria-label="Spoaxio Software digital ID card">
+        <div class="id-top"><span class="id-logo"><img src="spoaxio-logo.png" alt=""><span>Spoaxio.</span></span><span class="id-tag">Software · Staff ID</span></div>
+        <div class="id-body">
+          <img src="profile.jpg" alt="">
+          <div>
+            <strong>Benny</strong>
+            <span class="id-role">Marketing Head</span>
+            <dl><dt>ID</dt><dd>SPX-MKT-001</dd><dt>Web</dt><dd>spoaxio.in</dd></dl>
+          </div>
+        </div>
+        <div class="id-foot"><span class="id-bars" aria-hidden="true"></span><span><span class="dot"></span>Verified staff</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Websites</span><span>Web &amp; Mobile Apps</span><span>SEO</span><span>AI &amp; Automation</span><span>Business Software</span><span>E-commerce</span>
+    <span>Websites</span><span>Web &amp; Mobile Apps</span><span>SEO</span><span>AI &amp; Automation</span><span>Business Software</span><span>E-commerce</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">01 · About</span>
+      <h2>The person you talk to <em>before</em> a single line of code is written.</h2>
+    </div>
+    <div class="about-body">
+      <div></div>
+      <div class="reveal">
+        <p>I lead <b>marketing and sales at Spoaxio Software</b>, a web and software studio in Coonoor, Tamil Nadu. My job is to understand what your business actually needs, then match it with the right solution: a fast website, a custom web app, SEO, automation, or our own shop-management software.</p>
+        <p>Most of our recent clients are businesses across the Nilgiris, but we build for clients everywhere.</p>
+      </div>
+      <div class="reveal">
+        <p class="quote">“Small businesses deserve big-company technology, <em>without confusing quotes or long delays.</em>”</p>
+        <p class="sig">Benny · Marketing Head</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">02 · Expertise</span>
+      <h2>Sales that listens. <em>Marketing that delivers.</em></h2>
+    </div>
+    <div class="xlist">
+      <div class="xrow reveal"><span class="n">(01)</span><h3>Consultative Sales</h3><p>Free discovery calls that start with your goals, not a pitch. I recommend only what moves your business forward.</p><span class="go">→</span></div>
+      <div class="xrow reveal"><span class="n">(02)</span><h3>Digital Marketing</h3><p>SEO-led strategies that bring more enquiries and better visibility on Google for local and growing brands.</p><span class="go">→</span></div>
+      <div class="xrow reveal"><span class="n">(03)</span><h3>Brand Positioning</h3><p>Helping businesses present themselves clearly online, so the right customers trust them at first glance.</p><span class="go">→</span></div>
+      <div class="xrow reveal"><span class="n">(04)</span><h3>Client Relationships</h3><p>Plain-language updates at every stage and support after launch. No one is ever left guessing.</p><span class="go">→</span></div>
+      <div class="xrow reveal"><span class="n">(05)</span><h3>Solution Scoping</h3><p>Turning a rough idea into a written scope, timeline and fixed price before any payment is made.</p><span class="go">→</span></div>
+      <div class="xrow reveal"><span class="n">(06)</span><h3>Growth &amp; Automation</h3><p>Spotting where AI and automation can cut manual work, so owners spend time on customers.</p><span class="go">→</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="company on-dark" id="spoaxio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">03 · Where I work</span>
+      <h2>Spoaxio Software. <em>Your idea. Our code.</em> Real results.</h2>
+    </div>
+    <div class="bento">
+      <div class="tile t-intro reveal">
+        <span class="label">The studio</span>
+        <p class="big">Fast websites, custom web apps, SEO and smart automation, <em>with honest pricing and updates you can understand.</em></p>
+      </div>
+      <div class="tile t-founder reveal">
+        <div class="f-text">
+          <div>
+            <small>Founder</small>
+            <b>Alwin<br>Joseph</b>
+            <p>Every client works directly with the founder. No middlemen, no handoffs.</p>
+          </div>
+          <a class="btn" href="https://spoaxio.in" target="_blank" rel="noopener">spoaxio.in <span class="arr">↗</span></a>
+        </div>
+        <img class="f-pic" src="founder.jpg" alt="Alwin Joseph, founder of Spoaxio Software">
+      </div>
+      <div class="tile t-svc reveal">
+        <span class="label">Services</span>
+        <ul>
+          <li><span>Websites</span><small>Static, dynamic &amp; e-commerce</small></li>
+          <li><span>Web &amp; Mobile Apps</span><small>Built around how you work</small></li>
+          <li><span>SEO</span><small>Turn searches into enquiries</small></li>
+          <li><span>AI &amp; Automation</span><small>Remove repetitive manual tasks</small></li>
+        </ul>
+      </div>
+      <div class="tile t-suite reveal">
+        <span class="label">Our product</span>
+        <h3 style="margin-top:22px">Spoaxio Business Suite</h3>
+        <p>A Windows shop-management app that works fully offline. It runs on the shop's PC, and other devices on the shop Wi-Fi can connect.</p>
+        <div class="chips"><span>Billing &amp; invoices</span><span>Inventory &amp; barcodes</span><span>Purchases &amp; suppliers</span><span>Customer CRM</span><span>Job cards</span><span>Expenses &amp; reports</span><span>Staff roles</span><span>Daily backups</span></div>
+      </div>
+      <div class="tile t-val mini reveal"><p class="vn">i.</p><h3>Built for outcomes</h3><p>More enquiries and fewer manual tasks, not just pretty pages.</p></div>
+      <div class="tile t-val mini reveal"><p class="vn">ii.</p><h3>Plain language</h3><p>No jargon. Clear progress at every stage of the project.</p></div>
+      <div class="tile t-val mini reveal"><p class="vn">iii.</p><h3>Direct with the founder</h3><p>You talk to the people building your product, start to finish.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">04 · Process</span>
+      <h2>From first call to launch, <em>in four clear steps.</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b>01</b><h3>Discovery Call</h3><p>A free 20-minute chat about your business and goals.</p></div>
+      <div class="step reveal"><b>02</b><h3>Plan &amp; Quote</h3><p>Written scope, timeline and a fixed price before you pay anything.</p></div>
+      <div class="step reveal"><b>03</b><h3>Design &amp; Build</h3><p>Design review first, then live preview links as we build.</p></div>
+      <div class="step reveal"><b>04</b><h3>Launch &amp; Support</h3><p>We go live, hand everything over, and stay for support.</p></div>
+    </div>
+    <div class="pay reveal">Paid in milestones <span>40% kickoff</span><span>30% design approval</span><span>30% launch</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="label reveal">05 · Contact</span>
+    <h2 class="reveal">Let's <em>talk.</em></h2>
+    <div class="clist">
+      <a class="citem reveal" href="https://wa.me/918489187080" target="_blank" rel="noopener"><small>Personal WhatsApp</small><b>+91 84891 87080</b><span class="go">→</span></a>
+      <a class="citem reveal" href="https://wa.me/917339651811" target="_blank" rel="noopener"><small>Spoaxio Company WhatsApp</small><b>+91 73396 51811</b><span class="go">→</span></a>
+      <a class="citem reveal" href="https://spoaxio.in" target="_blank" rel="noopener"><small>Company Website</small><b>spoaxio.in</b><span class="go">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl"><img src="spoaxio-logo.png" alt=""><span>© <span id="yr"></span> Benny · Marketing Head, Spoaxio Software</span></div>
+    <span>Founded by Alwin Joseph · Coonoor, Tamil Nadu</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const photo = document.querySelector('.photo');
+  const toggleId = () => {
+    const on = photo.classList.toggle('show-id');
+    photo.setAttribute('aria-pressed', on);
+    photo.setAttribute('aria-label', (on ? 'Hide' : 'Show') + ' Spoaxio Software staff ID card');
+  };
+  photo.addEventListener('click', toggleId);
+  photo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleId(); } });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
